@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generat_la": "2026-11-03",
-  "sursa_scan": "scan-2026-11-03.json",
-  "scan_date": "2026-11-03",
+  "generat_la": "2026-12-01",
+  "sursa_scan": "scan-2026-12-01.json",
+  "scan_date": "2026-12-01",
   "avertisment": "DERIVAT — niciodata editat manual. Regenerabil cu `python3 build.py`.",
   "antet_dashboard": "Netul estimat NU e o oferta. E cea mai buna reconstituire a pretului public la data scanarii. Scorurile sunt normalizate pe lista curenta si NU sunt comparabile intre scanuri.",
   "cheie_identitate": [
@@ -325,8 +325,8 @@
             "confidence": "confirmed",
             "source_url": "https://suzuki.auto-net.ro/wp-content/pdf/liste_preturi/lista_vitara.pdf",
             "data_document": "2026-04-30",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Neschimbat fata de 2026-10-01. Vitara: PDF byte-identic (md5 9cfd7ea9). S-Cross: CreationDate 2026-04-30, pret identic."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Neschimbat fata de 2026-10-01. Vitara: PDF byte-identic (md5 9cfd7ea9). S-Cross: CreationDate 2026-04-30, pret identic."
           }
         ]
       },
@@ -600,8 +600,8 @@
             "confidence": "confirmed",
             "source_url": "https://suzuki.auto-net.ro/wp-content/pdf/liste_preturi/lista_vitara.pdf",
             "data_document": "2026-04-30",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Neschimbat fata de 2026-10-01. Vitara: PDF byte-identic (md5 9cfd7ea9). S-Cross: CreationDate 2026-04-30, pret identic."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Neschimbat fata de 2026-10-01. Vitara: PDF byte-identic (md5 9cfd7ea9). S-Cross: CreationDate 2026-04-30, pret identic."
           }
         ]
       },
@@ -793,7 +793,7 @@
           "v": 26911.61,
           "c": "estimated",
           "s": null,
-          "data_document": "2026-08-28",
+          "data_document": "2026-10-21",
           "pret_trim_baza_eur": 26911.61,
           "optiuni_incluse_eur": null,
           "pachet_pret_necunoscut": false
@@ -860,9 +860,9 @@
             "tip_pret": "lista",
             "confidence": "estimated",
             "source_url": "https://www.toyota.ro/content/dam/toyota/ro/nmsc/brosuri-liste-pret/liste-de-pret/Preturi_Yaris_Cross_Hybrid.pdf",
-            "data_document": "2026-08-28",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Documentul servit acum e MY26 V.09 / Septembrie 2026 (CreationDate 2026-08-28), preturi 'valabile 01-30 Septembrie 2026' - perioada a expirat la 30.09. Pret identic cu V.08 (22.241 fara TVA x 1,21 = 26.911,61). Versiune noua pe acelasi URL, dar tot nu acopera luna curenta -> estimated."
+            "data_document": "2026-10-21",
+            "observed_at": "2026-12-01",
+            "nota": "Document NOU pe acelasi URL: MY26 V.11 / Noiembrie 2026, CreationDate 2026-10-21, Business Hyb 4x2 116 CP = 22.241,00 fara TVA / 26.911,61 cu TVA (identic cu V.08/V.09, 0% miscare). Preturi \"valabile 01-30 Noiembrie 2026\": perioada a expirat la 30.11, cu o zi inainte de scan; nicio versiune pentru decembrie pe URL -> estimated (valabilitate depasita). Versiune: V.09 (sept) -> V.11 (nov)."
           }
         ]
       },
@@ -1806,8 +1806,8 @@
             "confidence": "confirmed",
             "source_url": "https://kia.auto-net.ro/wp-content/pdf/liste_preturi/lista_stonic.pdf",
             "data_document": "2026-10-01",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document neschimbat (CreationDate 2026-10-01). Lista 127.925 lei = 24.010 EUR, neschimbata. +pachet din cheie nepretuit in document."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document neschimbat (CreationDate 2026-10-01). Lista 127.925 lei = 24.010 EUR, neschimbata. +pachet din cheie nepretuit in document."
           },
           {
             "model_id": "kia|stonic|MY26|1.0-tgdi-100|2wd|manuala|trend+pachet",
@@ -1821,8 +1821,8 @@
             "confidence": "estimated",
             "source_url": "https://kia.auto-net.ro/wp-content/pdf/liste_preturi/lista_stonic.pdf",
             "data_document": "2026-10-01",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document neschimbat (CreationDate 2026-10-01). Promotia 1.500 EUR (7.992 lei) era valabila pana la 30.09.2026 'cu posibilitatea extinderii'; nicio extindere confirmata la 2026-11-01 (documentul nu s-a schimbat) -> estimated. 1.500 EUR nu se potriveste grilei Rabla -> reducere comerciala importator."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document neschimbat (CreationDate 2026-10-01). Promotia 1.500 EUR (7.992 lei) era valabila pana la 30.09.2026 'cu posibilitatea extinderii'; nicio extindere confirmata la 2026-11-01 (documentul nu s-a schimbat) -> estimated. 1.500 EUR nu se potriveste grilei Rabla -> reducere comerciala importator."
           }
         ]
       },
@@ -2097,8 +2097,8 @@
             "confidence": "estimated",
             "source_url": "https://hondatrading.ro/wp-content/uploads/Honda-Jazz-Crosstar_Preturi_online-1.pdf",
             "data_document": "2022-11-24",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document 2022-11-24 neschimbat (md5 3e2cd78b); estimated. Pret numeric identic."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document 2022-11-24 neschimbat (md5 3e2cd78b); estimated. Pret numeric identic."
           },
           {
             "model_id": "honda|jazz-crosstar|MY-nedeterminat|1.5-ehev|2wd|ecvt|executive",
@@ -2112,8 +2112,8 @@
             "confidence": "estimated",
             "source_url": "https://hondatrading.ro/wp-content/uploads/Honda-Jazz-Crosstar_Preturi_online-1.pdf",
             "data_document": "2022-11-24",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document 2022-11-24 neschimbat (md5 3e2cd78b); estimated. Cei 3.300 EUR sunt bonusuri din programul 2022, nu prima 2026; nu intra in net."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document 2022-11-24 neschimbat (md5 3e2cd78b); estimated. Cei 3.300 EUR sunt bonusuri din programul 2022, nu prima 2026; nu intra in net."
           }
         ]
       },
@@ -2374,8 +2374,8 @@
             "confidence": "confirmed",
             "source_url": "https://suzuki.auto-net.ro/wp-content/pdf/liste_preturi/lista_scross.pdf",
             "data_document": "2026-04-30",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Neschimbat fata de 2026-10-01. Vitara: PDF byte-identic (md5 9cfd7ea9). S-Cross: CreationDate 2026-04-30, pret identic."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Neschimbat fata de 2026-10-01. Vitara: PDF byte-identic (md5 9cfd7ea9). S-Cross: CreationDate 2026-04-30, pret identic."
           }
         ]
       },
@@ -2637,8 +2637,8 @@
             "confidence": "estimated",
             "source_url": "https://www.ford.ro/content/dam/guxeu/ro/documents/price-list/cars/PL-new-puma.pdf",
             "data_document": "2020-09-21",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document MY21.25, ~72 luni -> estimated. 17.479,0 fara TVA / 20.800 cu TVA. Neschimbat."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document MY21.25, ~72 luni -> estimated. 17.479,0 fara TVA / 20.800 cu TVA. Neschimbat."
           }
         ]
       },
@@ -3504,8 +3504,8 @@
             "confidence": "confirmed",
             "source_url": "https://www.peugeot.ro/content/dam/peugeot/romania/preturi/2008-Lista-preturi-Lista-de-pret-valabila-incepand-cu-luna-august-2026.pdf",
             "data_document": "2026-08-04",
-            "observed_at": "2026-11-03",
-            "nota": "Sursa accesibila din nou (curl 200, 25 pag., CreationDate 2026-08-04, 'valabila incepand cu luna august 2026'; era 403 Akamai la 10-01 si 11-01). Randul 'Turbo 100ch manuala': Style 19.793/23.950, Allure 21.405 fara TVA / 25.900 cu TVA. Identic cu 2026-09-04 (25.900). Pachet de iarna din cheie (236 EUR cu TVA, observat 09-04 in acelasi document) NU e adaugat la pret. Lipsa observatiei la 10-01 si 11-01 a fost sursa blocata, nu retragere. Valabilitatea 'august 2026' a trecut: lista pe luna curenta nu e confirmata -> pretul ramane confirmed doar ca lista de august."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: curl 200, 25 pag., CreationDate 2026-08-04, \"valabila incepand cu luna august 2026\" - document identic cu 11-03. Valabilitatea \"august 2026\" a trecut; lista pe decembrie nu e publicata la acest URL (URL-ul contine luna, nu s-a cautat un URL nou). Pret neschimbat. Nota precedenta: Sursa accesibila din nou (curl 200, 25 pag., CreationDate 2026-08-04, 'valabila incepand cu luna august 2026'; era 403 Akamai la 10-01 si 11-01). Randul 'Turbo 100ch manuala': Style 19.793/23.950, Allure 21.405 fara TVA / 25.900 cu TVA. Identic cu 2026-09-04 (25.900). Pachet de iarna din cheie (236 EUR cu TVA, observat 09-04 in acelasi document) NU e adaugat la pret. Lipsa observatiei la 10-01 si 11-01 a fost sursa blocata, nu retragere. Valabilitatea 'august 2026' a trecut: lista pe luna curenta nu e confirmata -> pretul ramane confirmed doar ca lista de august."
           }
         ]
       },
@@ -4168,8 +4168,8 @@
             "confidence": "estimated",
             "source_url": "https://apancars.ro/ro/attachment?id_attachment=95",
             "data_document": "2024-11-18",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document 2024-11, neschimbat (md5 5cd6e3ca). Pachet Iarna din cheia catalogului nu e in document."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document 2024-11, neschimbat (md5 5cd6e3ca). Pachet Iarna din cheia catalogului nu e in document."
           }
         ]
       },
@@ -4435,8 +4435,8 @@
             "confidence": "estimated",
             "source_url": "https://mgsmtmotors.ro/wp-content/uploads/2025/02/Fisa-produs-ZS-HEV.pdf",
             "data_document": "2025-02-20",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document 2025-02-20 neschimbat; estimated."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document 2025-02-20 neschimbat; estimated."
           },
           {
             "model_id": "mg|zs|MY-nedeterminat|1.5-hybrid-plus|2wd|at|exclusive",
@@ -4450,8 +4450,8 @@
             "confidence": "estimated",
             "source_url": "https://mgsmtmotors.ro/wp-content/uploads/2025/02/Fisa-produs-ZS-HEV.pdf",
             "data_document": "2025-02-20",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document 2025-02-20 neschimbat; estimated. Promotia expirase la 31.12.2024."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Document 2025-02-20 neschimbat; estimated. Promotia expirase la 31.12.2024."
           }
         ]
       },
@@ -4712,8 +4712,8 @@
             "confidence": "confirmed",
             "source_url": "https://www.serus-renault.ro/fise/renault/Renault%20Captur.pdf",
             "data_document": "2026-09-10",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Pret identic (27.150 cu TVA / 22.438 fara). Document nou: 'valabil la data realizarii, 10 septembrie 2026' (CreationDate 2026-10-05); anterior 2026-02-09. Pachetul din cheie (iarna, PCV94 300 EUR cu TVA) nu e adaugat la pret."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Pret identic (27.150 cu TVA / 22.438 fara). Document nou: 'valabil la data realizarii, 10 septembrie 2026' (CreationDate 2026-10-05); anterior 2026-02-09. Pachetul din cheie (iarna, PCV94 300 EUR cu TVA) nu e adaugat la pret."
           }
         ]
       },
@@ -4974,8 +4974,8 @@
             "confidence": "confirmed",
             "source_url": "https://www.serus-renault.ro/fise/renault/Renault%20Symbioz.pdf",
             "data_document": "2025-11-03",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: CONFLICT DE VERSIUNE: URL-ul serveste acum un document 'valabil la data realizarii, 3 Noiembrie 2025' (CreationDate 2025-10-27) cu Evolution E-Tech full hybrid 160 = 28.550 cu TVA (23.595 fara). Scanul 2026-10-01 a inregistrat 28.750 din documentul datat 2026-03-10, care nu mai e servit. Se pastreaza ambele valori cu sursele lor; nu se alege tacit. Miscare -200 EUR = -0,70% brut (-0,68% normalizat la 30 zile), sub prag. Document la ~12 luni de la limita regulii de vechime (11 luni 29 zile). Divergenta 145 vs 160 CP din catalog ramane nerezolvata.",
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: CONFLICT DE VERSIUNE: URL-ul serveste acum un document 'valabil la data realizarii, 3 Noiembrie 2025' (CreationDate 2025-10-27) cu Evolution E-Tech full hybrid 160 = 28.550 cu TVA (23.595 fara). Scanul 2026-10-01 a inregistrat 28.750 din documentul datat 2026-03-10, care nu mai e servit. Se pastreaza ambele valori cu sursele lor; nu se alege tacit. Miscare -200 EUR = -0,70% brut (-0,68% normalizat la 30 zile), sub prag. Document la ~12 luni de la limita regulii de vechime (11 luni 29 zile). Divergenta 145 vs 160 CP din catalog ramane nerezolvata.",
             "valoare_anterioara": {
               "pret_eur": 28750,
               "scan": "scan-2026-10-01",
@@ -6656,8 +6656,8 @@
             "confidence": "confirmed",
             "source_url": "https://hondatrading.ro/wp-content/uploads/Honda-HR-V-Preturi-si-Specificatii.pdf",
             "data_document": "2026-04-21",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Neschimbat; CreationDate 2026-04-21."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Neschimbat; CreationDate 2026-04-21."
           },
           {
             "model_id": "honda|hr-v|MY25|1.5-ehev-131|2wd|ecvt|elegance",
@@ -6671,8 +6671,8 @@
             "confidence": "estimated",
             "source_url": "https://hondatrading.ro/wp-content/uploads/Honda-HR-V-Preturi-si-Specificatii.pdf",
             "data_document": "2026-04-21",
-            "observed_at": "2026-11-03",
-            "nota": "Re-observat 2026-11-03: document identic cu scanul 2026-11-01 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Reducerea comerciala Honda Trading 3.000 EUR era 'valabila pana la 31.10.2026, in limita stocului' (document 2026-04-21, neschimbat). Azi 2026-11-01 valabilitatea a expirat ieri si nu apare prelungire -> estimated (era confirmed la 2026-10-01). 3.000 EUR nu e prima de stat."
+            "observed_at": "2026-12-01",
+            "nota": "Re-observat 2026-12-01: document identic cu scanul 2026-11-03 (CreationDate/md5 neschimbate), deci pret neschimbat. Nota precedenta: Reducerea comerciala Honda Trading 3.000 EUR era 'valabila pana la 31.10.2026, in limita stocului' (document 2026-04-21, neschimbat). Azi 2026-11-01 valabilitatea a expirat ieri si nu apare prelungire -> estimated (era confirmed la 2026-10-01). 3.000 EUR nu e prima de stat."
           }
         ]
       },
