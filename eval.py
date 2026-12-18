@@ -250,8 +250,13 @@ def main():
         "C5": c5(latest, criteria),
     }
     stage = "evaluated" if all(c["pass"] is True for c in result_criteria.values()) else "runnable"
-    latest_failed = [{"source": f.get("url"), "cause": f.get("cauza"), "models_affected": len(f.get("modele_afectate", []))}
-                     for f in latest_scan.get("sources_failed", [])]
+    by_cause = {}
+    for f in latest_scan.get("sources_failed", []):
+        c = by_cause.setdefault(f.get("cauza") or "unknown", {"cause": f.get("cauza") or "unknown",
+                                                             "sources": 0, "models_affected": 0})
+        c["sources"] += 1
+        c["models_affected"] += len(f.get("modele_afectate", []))
+    latest_failed = sorted(by_cause.values(), key=lambda c: -c["sources"])
     result = {
         "generated_by": "eval.py",
         "stage": stage,
