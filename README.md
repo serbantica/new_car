@@ -5,6 +5,7 @@ thread: "benefit-invariant"
 sector: "Consumer retail (automotive)"
 declared_stage: concept
 repo: "https://github.com/serbantica/new_car"
+live_url: "https://serbantica.github.io/new_car/"
 intent_owner: "Serban"
 publish_check:
   passed: true
