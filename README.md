@@ -85,6 +85,20 @@ flowchart LR
 
 **Swap demo (benefit-invariant):** the same month is scanned by a second agent or model, and C1, C2 and C4 must still hold. If they do, the guarantee lives in the contract, not in the agent.
 
+### Applying this to your system
+
+The same method fits any system where an agent collects figures from sources over months to feed a decision: price monitoring, procurement, market watch.
+
+1. **Discovery with you:** which decision the series feeds and how often; which sources you trust, and how much; and what it costs you when a figure is wrong or a gap is hidden.
+2. **Intent and criteria, written together:** we write down the decision the series serves, the source list with a credit level for each source, and the contract every run must meet. C1, C2 and C4 carry over almost unchanged to any agent that collects figures from sources. C5 applies when your decision has constraints to trade off. The size of the C3 audit follows your tolerance for a wrong figure.
+3. **Where the check sits in your system:** the contract check sits between your scan agent and everything downstream, so a run that fails it never reaches the dashboard. Your agent can be any model, a scraper or a person: it only has to write one dated file per run, including the sources it could not read.
+4. **Who approves:** you own the intent and the criteria. A person on your side audits a sample of sources after each run (C3), and any change to a past run is acknowledged by that owner, never made silently.
+5. **What CI computes, and what you see in use:** every new run is checked against the contract and against the series for silent gaps, and the stage is computed. In use, a dashboard where every figure links to its source and date, gaps show as gaps, and each constraint shows the options it removes.
+
+- **What I need from you:** the source list, the decision and its constraints, a named owner for the audit, and any past runs you already have.
+- **What you get:** the run contract and its checks, the append-only series with its manifest, the audit routine, and the dashboard.
+- **Real or simulated in this case:** real. Monthly scans by a Claude session since August 2026, from public sources; its standing instructions are in the repo, in Romanian. The contract checks run in CI and the dashboard is live. Unproven so far: one market and one buyer, no audit done yet, and no swap demo, so the claim that the guarantee lives in the contract rather than in the agent is still untested.
+
 ## R — Result
 
 - **Stage:** computed by CI on every push (`npm run eval`, shown in the job summary and in the `eval` artifact). Until CI reports, the declared stage is "concept".
