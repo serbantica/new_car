@@ -22,7 +22,7 @@ sys.path.insert(0, ROOT)
 
 import build  # noqa: E402
 
-CRITERIA = yaml.safe_load(open(os.path.join(ROOT, "spec", "criteria.yaml"), encoding="utf-8"))
+CRITERIA = build.load_criteria()  # criteria.yaml + market profile (D-035)
 BUILD_SRC = open(os.path.join(ROOT, "build.py"), encoding="utf-8").read()
 
 

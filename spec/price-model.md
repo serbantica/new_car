@@ -190,7 +190,7 @@ mai ieftin" se verifică pe aceeași cheie, niciodată presupusă.
 ## Regula Rabla
 
 Prima este **parametru anual**, nu constantă. Se citește din
-`criteria.yaml → pret.rabla`. Dacă programul anului curent nu e confirmat
+`spec/markets/ro.yaml → purchase_incentive` (D-035). Dacă programul anului curent nu e confirmat
 public, valoarea este `0` cu notă explicită — nu se presupune că se repetă cu
 aceeași valoare ca anul trecut.
 
