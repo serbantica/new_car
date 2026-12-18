@@ -7,8 +7,8 @@ declared_stage: concept
 repo: "https://github.com/serbantica/new_car"
 intent_owner: "Serban"
 publish_check:
-  passed: false
-  date: ""
+  passed: true
+  date: "2026/12/118"
 ---
 
 # No price without a source
