@@ -36,6 +36,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CRITERIA_PATH = os.path.join(ROOT, "spec", "criteria.yaml")
+MARKETS_DIR = os.path.join(ROOT, "spec", "markets")
 MODELS_PATH = os.path.join(ROOT, "data", "models.json")
 SCANS_DIR = os.path.join(ROOT, "data", "scans")
 OUT_PATH = os.path.join(ROOT, "data", "latest.json")
@@ -50,13 +51,50 @@ BRAND_ALIASES = {"volkswagen": {"volkswagen", "vw"}}
 # --------------------------------------------------------------------------- #
 # Incarcare
 # --------------------------------------------------------------------------- #
-def load_criteria(path=CRITERIA_PATH):
+# Keys that belong to the market profile (spec/markets/<market>.yaml), never to
+# criteria.yaml (D-035). If criteria.yaml still carries one, the build stops:
+# a value written in two places becomes two different values.
+MARKET_KEYS_IN_CRITERIA = (("pret", "rabla"), ("pret", "moneda"), ("pret", "include_tva"),
+                           ("tco", "pret_benzina_eur_l"), ("tco", "costuri_anuale"))
+
+
+def load_market(market_id, markets_dir=MARKETS_DIR):
+    import yaml
+    path = os.path.join(markets_dir, f"{market_id}.yaml")
+    if not os.path.exists(path):
+        sys.exit(f"EROARE: profil de piata lipsa: {path}")
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def apply_market(criteria, market):
+    """Merge the market profile into the criteria dict under the keys the build
+    already reads. The market file is the single source of these values (D-035)."""
+    for a, b in MARKET_KEYS_IN_CRITERIA:
+        if b in criteria.get(a, {}):
+            sys.exit(f"EROARE: {a}.{b} sta in profilul de piata, nu in criteria.yaml (D-035)")
+    criteria = dict(criteria)
+    criteria["pret"] = dict(criteria.get("pret", {}))
+    criteria["tco"] = dict(criteria.get("tco", {}))
+    criteria["pret"]["moneda"] = market["currency"]
+    criteria["pret"]["include_tva"] = market["prices_include_vat"]
+    criteria["pret"]["rabla"] = market["purchase_incentive"]
+    criteria["tco"].update(market["fuel"])
+    criteria["tco"]["costuri_anuale"] = market["annual_costs"]
+    criteria["_market"] = {"id": market["market"], "name": market["name"],
+                           "incentive_name": market["purchase_incentive"].get("name")}
+    return criteria
+
+
+def load_criteria(path=CRITERIA_PATH, markets_dir=None):
     try:
         import yaml
     except ImportError:  # pragma: no cover
         sys.exit("EROARE: PyYAML lipseste. `pip install pyyaml`.")
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        criteria = yaml.safe_load(f)
+    market = load_market(criteria["market"], markets_dir or MARKETS_DIR)
+    return apply_market(criteria, market)
 
 
 def load_models(path=MODELS_PATH):
@@ -563,7 +601,10 @@ def compute_money(row, observations, criteria):
         pret_lista = {
             "v": efectiv,
             "c": lista_rep.get("confidence"),
-            "s": lista_rep.get("url"),
+            # Scans before 2026-10 call the field `url`; later scans `source_url`
+            # (CLAUDE.md §4.4). Read both, so the source reaches the dashboard (D-035).
+            "s": lista_rep.get("source_url") or lista_rep.get("url"),
+            "observed_at": lista_rep.get("observed_at"),
             "data_document": lista_rep.get("data_document"),
             "pret_trim_baza_eur": baza,
             "optiuni_incluse_eur": opt if is_number(opt) else None,
@@ -595,12 +636,12 @@ def compute_money(row, observations, criteria):
     if promo_rep and promo_rep.get("pret_eur") is not None:
         net_promo_obs = {"v": promo_rep["pret_eur"],
                          "c": promo_rep.get("confidence") or "estimated",
-                         "url": promo_rep.get("url"),
+                         "url": promo_rep.get("source_url") or promo_rep.get("url"),
                          "valabil_pana": promo_rep.get("valabil_pana"),
                          "nota": "pret afisat de dealer; compozitie posibil diferita de net. "
                                  "NU e topit in netul derivat."}
 
-    reduceri_cond = [{"pret_promo_eur": o.get("pret_eur"), "url": o.get("url"),
+    reduceri_cond = [{"pret_promo_eur": o.get("pret_eur"), "url": o.get("source_url") or o.get("url"),
                       "motiv_excludere": o.get("motiv_excludere",
                                                "conditionat de finantare captiva / asigurare")}
                      for o in promo_captiv]
@@ -825,6 +866,62 @@ def compute_scores(rows_ctx, criteria):
 # Config bakuit in latest.json (dashboard citeste DOAR JSON; criteria ramane
 # sursa unica — aici e o COPIE regenerata la fiecare build, nu o redeclarare)
 # --------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------- #
+# Frontul Pareto (spec/query.md §6, D-035)
+# --------------------------------------------------------------------------- #
+def dominates(a, b, objectives):
+    """a domina b: cel putin la fel de bun pe toate obiectivele, strict mai bun pe unul."""
+    better = False
+    for key, sense in objectives:
+        va, vb = a[key], b[key]
+        if sense == "min":
+            va, vb = -va, -vb
+        if va < vb:
+            return False
+        if va > vb:
+            better = True
+    return better
+
+
+def pareto_front(points, objectives):
+    """
+    points: [{"id": ..., <key>: number or None}]. Returns the non-dominated set,
+    the dominated rows with one model that dominates each, and the rows that
+    cannot be compared because a value is missing. A missing value is never
+    filled in (CLAUDE.md §8.1): the row is reported as not comparable.
+    """
+    keys = [k for k, _ in objectives]
+    complete = [p for p in points if all(is_number(p.get(k)) for k in keys)]
+    missing = [p["id"] for p in points if p not in complete]
+    front, dominated = [], []
+    for p in complete:
+        by = next((q["id"] for q in complete if q is not p and dominates(q, p, objectives)), None)
+        if by is None:
+            front.append(p["id"])
+        else:
+            dominated.append({"id": p["id"], "dominat_de": by})
+    return {"front": front, "dominate": dominated, "fara_date": missing}
+
+
+def compute_pareto(rows_ctx, criteria):
+    """Frontul pe universul clasabil (prag de dotari atins, neexclus), pe obiectivele
+    declarate in criteria.yaml -> query.pareto_implicit."""
+    objectives = [(k, v) for d in criteria["query"]["pareto_implicit"] for k, v in d.items()]
+    points = []
+    for c in rows_ctx:
+        if not c["_prag"] or c["_exclus"]:
+            continue
+        point = {"id": c["row"]["id"]}
+        for key, _ in objectives:
+            node = c["money"].get(key)
+            point[key] = node.get("v") if isinstance(node, dict) else None
+        points.append(point)
+    out = pareto_front(points, objectives)
+    out["obiective"] = [{"camp": k, "sens": v} for k, v in objectives]
+    out["univers_n"] = len(points)
+    return out
+
+
 def bake_config(criteria):
     q = criteria["query"]
     r = criteria["pret"]["rabla"]
@@ -974,6 +1071,8 @@ def build():
                     "cu scoruri null. Referintele (peste buget) se claseaza dar sunt ascunse "
                     "implicit in dashboard.",
         },
+        "piata": criteria.get("_market"),
+        "pareto": compute_pareto(rows_ctx, criteria),
         "modele": out_models,
         "carantina": carantina,
     }

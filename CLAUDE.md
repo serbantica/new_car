@@ -78,6 +78,9 @@ redeclară valorile din ele.
   ea determinist: filtre și ordonare ca parametri de rulare, nu ca constante.
 - `spec/sources.yaml` — sursele de scanat, tipul fiecăreia și cât de mult i se
   acordă credit.
+- `spec/markets/<piata>.yaml` — tot ce ține de țară: moneda, prima de casare
+  (Rabla), prețul carburantului, costurile anuale, sursele (D-035).
+  `criteria.yaml` doar numește piața (`market: ro`).
 - `spec/price-model.md` — formula netului estimat, cu fiecare termen definit.
 
 Motivul e simplu: un prag scris în două locuri devine, în șase luni, două
@@ -122,7 +125,7 @@ disciplina:
 - Toți termenii se exprimă în EUR, cu cursul și data cursului notate atunci când
   sursa e în RON.
 - **Prima de casare (Rabla) este un parametru anual, nu o constantă.** Se
-  citește din `spec/criteria.yaml`, cu anul programului și eligibilitatea
+  citește din profilul de piață `spec/markets/ro.yaml` (D-035), cu anul programului și eligibilitatea
   explicite. Un program neconfirmat pentru anul curent se tratează ca `0` cu o
   notă, nu se presupune că se repetă.
 - Reducerile condiționate de finanțare captivă sau de asigurare la dealer se
@@ -220,6 +223,8 @@ Reguli absolute, în ordinea importanței:
 6. Scrie history/history-<azi>.md: ce s-a schimbat față de scanul precedent
    — intrări noi, ieșiri, mișcări de preț peste pragul din criteria.yaml
 7. Raportează în conversație doar delta, nu tot tabelul
+8. După commit-ul scanului: `python3 scripts/scan_manifest.py --write`,
+   apoi commit separat pentru data/scans/MANIFEST.json (D-035, criteriul C4)
 ```
 
 Pasul 6 este cel care dă valoare seriei. Un dashboard spune ce e acum; jurnalul

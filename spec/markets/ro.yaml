@@ -1,0 +1,85 @@
+# Market profile: Romania.
+# Everything country-specific lives here, not in criteria.yaml (D-035):
+# currency and VAT, the national purchase incentive, fuel price, annual costs
+# and the list of sources. Another country = another file in this folder with
+# the same keys, and `market:` in criteria.yaml pointing to it.
+# Values below were moved verbatim from criteria.yaml on 2026-12-18.
+
+market: ro
+name: Romania
+currency: EUR
+prices_include_vat: true
+sources: spec/sources.yaml
+
+# National scrappage / purchase incentive. In Romania: the "Rabla" programme (AFM).
+purchase_incentive:
+  name: Rabla
+  an_program: 2026
+  status: activ
+  verificat_la: 2026-08-19
+  surse: 2                           # toyota.ro/rabla + dacia.ro/blog/rabla-2026
+  confidence: confirmed
+
+  start: 2026-07-20
+  sfarsit: 2026-12-31                # sau epuizarea bugetului, care vine prima
+  buget_total_lei: 300000000
+  doar_persoane_fizice: true
+
+  # Ediţia 2026 nu mai are componente separate Clasic/Plus; o singură grilă,
+  # pe tip de propulsie a maşinii CUMPĂRATE.
+  prima_lei:
+    benzina: 10000
+    hibrid_non_plugin: 12000
+    plug_in_hybrid: 15000            # în afara universului nostru
+    electric: 18500                  # în afara universului nostru
+  plafon_pret_masina_noua_eur: 60000  # pentru benzină şi hibrid; irelevant aici
+
+  curs_eur_ron: 5.2442
+  curs_data: 2026-08-19
+  curs_sursa: BNR
+  prima_eur:
+    benzina: 1907
+    hibrid_non_plugin: 2288
+
+  eligibilitate_masina_casata:
+    vechime_minima_ani: 8
+    inmatriculata_in_romania: true
+    completa_si_functionala: true
+    casare_centru_autorizat: true
+    durata_minima_proprietate: null
+    # Cele două surse consultate NU menţionează o durată minimă de deţinere.
+    # Ediţiile anterioare au avut una. DE VERIFICAT direct în ghidul AFM
+    # înainte de a trata netul ca ferm.
+
+  # REZOLVAT PARŢIAL 2026-08-19: mild-hybrid-ul primeşte grila de HIBRID.
+  mhev_incadrare: hibrid_non_plugin
+  mhev_confidence: derived
+  mhev_dovada: "mitsubishi-motors.ro/masini/noul-asx/asx_oferta aplică un
+                ecotichet de 2.294 EUR (≈12.000 lei, grila hibrid) pe ASX
+                1.3 DI-T MHEV — nu 10.000 lei."
+  mhev_limitare: "practica unui singur importator, nu textul ghidului AFM.
+                  De coroborat cu a doua sursă înainte de confidence=confirmed."
+
+  regula: "program neconfirmat pentru anul curent => se tratează ca 0, cu notă"
+
+  # RISC DE ORIZONT — vezi DECISIONS.md D-014.
+  # Bugetul de 300 mil. lei acoperă ~25-30.000 de vouchere şi se epuizează
+  # istoric înainte de termen. Orizontul de achiziţie fiind incert, prima NU
+  # e o reducere pe care se poate conta la o dată arbitrară: e o fereastră
+  # anuală. Netul estimat afişează separat varianta CU şi FĂRĂ primă.
+
+fuel:
+  pret_benzina_eur_l: 1.45              # 7.45 RON/l la curs 5.15-5.24 RON/EUR
+  pret_benzina_data: "2026-08-20"
+  pret_benzina_sursa: "peco-online.ro / petrom.ro"
+  pret_benzina_confidence: confirmed
+
+annual_costs:
+  rca_eur_anual: 180                  # ~2.700 EUR / 15 ani
+  revizii_anuale_eur: 240             # ~3.600 EUR / 15 ani (15 revizii)
+  anvelope_eur_total_15_ani: 1000     # 2-3 seturi anvelope pe 210.000 km
+  intretinere_extra_uzura_manuala_eur: 800  # kit ambreiaj la manuale vs 0 la e-CVT
+  impozit_auto_eur_anual:
+    hibrid_sau_sub_1200cc: 10         # ~50 lei/an
+    intre_1200_si_1500cc: 20          # ~100 lei/an
+    peste_1500cc: 35                  # ~180 lei/an

@@ -522,10 +522,16 @@ footer.foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--l
     const icon = CONF_ICON[c] || "▲";
     const src = esc(node.s || node.sursa || node.baza || "");
     const dd = node.data_document ? " · " + esc(node.data_document) : "";
-    const title = (CONF_LBL[c] || c) + (src ? " · " + src : "") + dd;
-    return '<span class="money c-' + c + '" title="' + title + '">' +
-      '<span class="cdot" aria-hidden="true">' + icon + '</span>' +
-      '<span class="v">' + esc(fmtEur(node.v)) + '</span></span>';
+    const obs = node.observed_at ? " · observat " + esc(node.observed_at) : "";
+    const title = (CONF_LBL[c] || c) + (src ? " · " + src : "") + dd + obs;
+    const inner = '<span class="cdot" aria-hidden="true">' + icon + '</span>' +
+      '<span class="v">' + esc(fmtEur(node.v)) + '</span>';
+    // C1 in use (D-035): a price with a web source links to it.
+    const href = node.s || node.url || "";
+    if (/^https?:\/\//.test(href)) {
+      return '<a class="money c-' + c + '" href="' + esc(href) + '" target="_blank" rel="noopener" title="' + title + '">' + inner + '</a>';
+    }
+    return '<span class="money c-' + c + '" title="' + title + '">' + inner + '</span>';
   }
   function scoreCell(r) {
     const s = scoreOf(r, state.profile), cov = covOf(r, state.profile);
@@ -551,7 +557,7 @@ footer.foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--l
       renderPanels();
     document.getElementById("rail").innerHTML = renderRail();
     document.getElementById("main").innerHTML =
-      renderLens(steps) + renderAttrition(universe, steps, sorted.length) + renderTable(sorted);
+      renderLens(steps) + renderAttrition(universe, steps, sorted.length) + renderPareto(rows) + renderTable(sorted);
     wireEvents();
   }
 
@@ -654,6 +660,33 @@ footer.foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--l
       '<span class="pill">profil: ' + esc(state.profile) + '</span>' +
       '<span class="pill">sortare: ' + esc(state.sortKey === "cost_total_5_ani" ? "Cost 15 ani" : state.sortKey) + ' ' + (state.sortDir === "desc" ? "↓" : "↑") + '</span>' +
       (activeFilters || '<span class="pill dim">fără filtre active</span>') + '</div>';
+  }
+
+  // ---- Frontul Pareto (spec/query.md §6, D-035) ----
+  // Pe rândurile care trec filtrele active, pe obiectivele din criteria.yaml.
+  // Un rând fără valoare pe un obiectiv nu se compară: se numără, nu se ghiceşte.
+  function renderPareto(rows) {
+    const objs = (DATA.pareto && DATA.pareto.obiective) || [];
+    if (!objs.length) return "";
+    const valOf = (r, k) => { const n = bani(r, k); return n && typeof n.v === "number" ? n.v : null; };
+    const pts = rows.filter((r) => !isExcluded(r) && !isNedet(r));
+    const full = pts.filter((r) => objs.every((o) => valOf(r, o.camp) != null));
+    const dom = (a, b) => { let better = false;
+      for (const o of objs) { let va = valOf(a, o.camp), vb = valOf(b, o.camp);
+        if (o.sens === "min") { va = -va; vb = -vb; }
+        if (va < vb) return false; if (va > vb) better = true; }
+      return better; };
+    const front = full.filter((p) => !full.some((q) => q !== p && dom(q, p)));
+    const lbl = objs.map((o) => o.camp + " (" + o.sens + ")").join(" × ");
+    const verdict = front.length === 1
+      ? "Un model le domină pe toate celelalte pe aceste obiective."
+      : "Niciun model nu domină: alegerea dintre ele e un compromis pe care îl faci tu.";
+    return '<div class="card attr"><div class="row base"><span class="lbl">Frontul Pareto · ' + esc(lbl) + '</span>' +
+      '<span class="cut">&nbsp;</span><span class="rem"><b>' + front.length + '</b> nedominate</span></div>' +
+      front.map((r) => '<div class="row"><span class="lbl">' + esc(r.marca + " " + r.model + " · " + (r.echipare_selectata || "")) + '</span><span></span><span class="rem">' +
+        objs.map((o) => esc(fmtEur(valOf(r, o.camp)))).join(" / ") + '</span></div>').join("") +
+      '<div class="row"><span class="lbl" style="color:var(--muted)">' + verdict + ' ' + (pts.length - full.length) +
+      ' rânduri fără valoare pe un obiectiv nu sunt comparate.</span><span></span><span></span></div></div>';
   }
 
   function renderAttrition(universe, steps, finalCount) {
