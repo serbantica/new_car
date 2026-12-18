@@ -9,7 +9,7 @@ live_url: "https://serbantica.github.io/new_car/"
 intent_owner: "Serban"
 publish_check:
   passed: true
-  date: "2026/12/118"
+  date: "2026/12/18"
 ---
 
 # No price without a source
