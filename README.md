@@ -5,6 +5,7 @@ thread: "benefit-invariant"
 sector: "Consumer retail (automotive)"
 declared_stage: concept
 repo: "https://github.com/serbantica/new_car"
+live_url: "https://serbantica.github.io/new_car/"
 intent_owner: "Serban"
 publish_check:
   passed: true
@@ -88,7 +89,7 @@ flowchart LR
 
 - **Stage:** computed by CI on every push (`npm run eval`, shown in the job summary and in the `eval` artifact). Until CI reports, the declared stage is "concept".
 - **Criteria results:** produced by [eval.py](eval.py) into `results/eval.json`. Numbers are not copied here by hand, so this page cannot drift from the last run.
-- **In-use validation (required):** the dashboard. Every price links to its source and carries its confidence mark; failed sources, models with no offer and quarantined rows are listed per scan; the attrition line and the Pareto front follow the buyer's filters. The buyer is the case owner, and the dashboard is the view used for the decision.
+- **In-use validation (required):** the [live dashboard](https://serbantica.github.io/new_car/). Every price links to its source and carries its confidence mark; failed sources, models with no offer and quarantined rows are listed per scan; the attrition line and the Pareto front follow the buyer's filters. The buyer is the case owner, and the dashboard is the view used for the decision.
 - **Judge agreement:** no automated judge. C3 waits for the first human audit.
 - **Drift observed:**
   - *Implementation:* from the October 2026 scan the source field was renamed (`url` to `source_url`). The build kept reading the old name, so the dashboard showed every price without its source while the scans themselves still met the rule. Found when C1 was measured in the dashboard as well as in the scans; fixed in the build (D-035).
