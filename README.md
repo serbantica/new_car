@@ -3,6 +3,10 @@ title: "No price without a source"
 summary: "A buyer who follows the new-car market for months sees, on the day they decide, which prices are sourced, which are missing, and what each of their constraints costs them."
 thread: "benefit-invariant"
 sector: "Consumer retail (automotive)"
+solution:
+  need: "Car prices followed for months"
+  does: "A scheduled agent reads the official sources every month, keeps the history and feeds a dashboard."
+  agents: "The agent is live and runs on real public sources."
 declared_stage: concept
 repo: "https://github.com/serbantica/new_car"
 live_url: "https://serbantica.github.io/new_car/"
