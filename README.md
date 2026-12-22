@@ -89,6 +89,13 @@ flowchart LR
 
 **Swap demo (benefit-invariant):** the same month is scanned by a second agent or model, and C1, C2 and C4 must still hold. If they do, the guarantee lives in the contract, not in the agent.
 
+### Decision
+
+- **Chosen:** a limit the buyer is unsure about, such as budget or brand, marks a car. It does not remove it.
+- **Rejected:** filtering out unfamiliar brands and cars over budget.
+- **Why:** a filter deletes the row, and with it the evidence that could prove the assumption wrong.
+- **What would reopen it:** the list grows too long to compare, or a limit turns out to be a firm requirement.
+
 ### Applying this to your system
 
 The same method fits any system where an agent collects figures from sources over months to feed a decision: price monitoring, procurement, market watch.
