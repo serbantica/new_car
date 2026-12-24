@@ -1,11 +1,11 @@
 ---
-title: "No price without a source"
-summary: "A buyer who follows the new-car market for months sees, on the day they decide, which prices are sourced, which are missing, and what each of their constraints costs them."
+title: "Buying a new car: which prices can you trust?"
+summary: "Someone who plans to buy a new car follows the market for months, then decides on prices that may be old, estimated or missing."
 thread: "benefit-invariant"
 sector: "Consumer retail (automotive)"
 solution:
-  need: "Car prices followed for months"
-  does: "A scheduled agent reads the official sources every month, keeps the history and feeds a dashboard."
+  need: "Buying a new car: which prices can you trust?"
+  does: "An agent reads the official sources every month, and a validation layer checks that each price has a source and a date and that gaps stay visible."
   agents: "The agent is live and runs on real public sources."
 declared_stage: concept
 repo: "https://github.com/serbantica/new_car"
@@ -16,11 +16,34 @@ publish_check:
   date: "2026/12/18"
 ---
 
-# No price without a source
+# Buying a new car: which prices can you trust?
 
 <!-- Stage badge: produced by CI (workflow "ci", job summary and results/eval.json). Never typed by hand. -->
 
-> A buyer who follows the new-car market for months sees, on the day they decide, which prices are sourced, which are missing, and what each of their constraints costs them.
+> Someone who plans to buy a new car follows the market for months, then decides on prices that may be old, estimated or missing.
+
+## The problem
+
+Choosing a new car can take months. Prices sit on many sites, change with each campaign, and some are only estimates. A table that looks complete can hide the old, guessed or missing ones.
+
+So the buyer can end up deciding on a price that no dealer offers. Or they drop a good car because of a limit they were not even sure about, such as the brand or the budget, and never see what that limit cost them.
+
+## What we propose
+
+On the day they decide, the buyer sees the market as it is, gaps included. Websites already list prices, and an AI agent can collect them every month. What we add is a **validation layer**: every price shows where it comes from and when, and a gap stays a gap.
+
+1. **An AI agent reads the official sources** each month, and also records what it could not read.
+2. **The validation layer checks each collection**, because an agent can fill a gap with a number that only looks right.
+3. **The buyer decides.** The dashboard shows which cars each of their conditions removes, and does not choose for them.
+
+Five criteria show whether this works: one measures what the buyer sees when choosing (C5), and four measure the validation layer (C1 to C4).
+
+## Where it stands
+
+A working prototype on real public prices from Romania, collected by a live AI agent since August 2026. One market and one buyer so far.
+
+- **For the buyer:** the dashboard shows what each condition costs, and the calculation is checked.
+- **Validation layer:** every price on the dashboard links to its source, and estimates are marked as estimates. But three changes made to past collections are not yet accounted for, so that criterion fails. And no person has yet checked that the sources really say those prices.
 
 ## P — Problem: benefit and beneficiary
 
