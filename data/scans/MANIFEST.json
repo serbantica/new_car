@@ -65,6 +65,36 @@
      "change": "created"
     }
    ]
+  },
+  "scan-2026-11-03.json": {
+   "sha256": "605b5064a749e8c252fb6ea8274a8914df591f35f0211a5217988b67872dbcd9",
+   "history": [
+    {
+     "commit": "2cd40c4",
+     "date": "2026-11-03",
+     "change": "created"
+    }
+   ]
+  },
+  "scan-2026-12-01.json": {
+   "sha256": "5ae660446c9fde5803dce5415fdcda63888675a7e64313ecf4f15a5cce832a44",
+   "history": [
+    {
+     "commit": "794c111",
+     "date": "2026-12-01",
+     "change": "created"
+    }
+   ]
+  },
+  "scan-2027-01-01.json": {
+   "sha256": "5fc03e971929056ec5fa1ea3fc710a67f18b0d08093d6e1ff60b9a98c81dc925",
+   "history": [
+    {
+     "commit": "4321c00",
+     "date": "2027-01-01",
+     "change": "created"
+    }
+   ]
   }
  }
 }
