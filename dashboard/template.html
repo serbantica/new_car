@@ -116,6 +116,7 @@ header.masthead h1 { font-size: 22px; }
 
 /* ---- Layout: rail de control + zonă principală ---- */
 .grid { display: grid; grid-template-columns: 268px 1fr; gap: 18px; margin-top: 18px; }
+.grid > * { min-width: 0; }  /* fara asta, tabelul lat impinge coloana peste ecran pe mobil */
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr; }
   .rail { position: static; top: auto; order: 2; }  /* pe mobil: tabelul primul, filtrele dedesubt */
@@ -170,6 +171,7 @@ label { font-size: 13px; }
 /* ---- Lentila activă (traducerea vizibilă a interogării) ---- */
 .lens { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 12px;
   padding: 10px 13px; font-size: 13px; }
+.to-filters { display: none; }
 .lens .k { color: var(--muted); font-family: var(--mono); font-size: 11px; text-transform: uppercase;
   letter-spacing: .05em; }
 .pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 20px;
@@ -273,6 +275,35 @@ footer.foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--l
 
 .empty { padding: 40px; text-align: center; color: var(--muted); }
 [hidden] { display: none !important; }
+/* ---- Telefon: o coloană, tabelul devine carduri pe model ---- */
+@media (max-width: 640px) {
+  .attr .row { grid-template-columns: 1fr auto 64px; gap: 8px; }
+  .attr .lbl { overflow-wrap: anywhere; }
+  .lens { overflow-wrap: anywhere; }
+  .tbl-scroll { overflow-x: visible; }
+  table, tbody { display: block; }
+  thead { display: block; }
+  thead tr { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px;
+    border-bottom: 1px solid var(--line-2); background: var(--surface-2); }
+  thead th { position: static; padding: 0; border: 0; background: none; }
+  thead th:not(:has(button)) { display: none; }
+  thead th button { border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 9px;
+    font-size: 11px; background: var(--surface); }
+  tbody tr:not(.detail) { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px;
+    padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  tbody td { border: 0; padding: 2px 0; }
+  tbody td.num { text-align: left; white-space: normal; }
+  tbody td[data-label]::before { content: attr(data-label); display: block; font-size: 10px;
+    text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  tbody td.rank { display: none; }
+  tbody td.cell-model { grid-column: 1 / -1; font-size: 14px; }
+  tbody td.cell-model .sub { display: block; font-size: 12px; color: var(--muted); }
+  .to-filters { display: inline; margin-left: auto; font-size: 12px; color: var(--accent); }
+  #rail { scroll-margin-top: 8px; }
+  tbody td.cell-exp { grid-column: 1 / -1; text-align: right; }
+  tr.detail, tr.detail td { display: block; }
+}
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -661,7 +692,8 @@ footer.foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--l
       '<span class="pill">scenariu: ' + esc(scenLabel) + '</span>' +
       '<span class="pill">profil: ' + esc(state.profile) + '</span>' +
       '<span class="pill">sortare: ' + esc(state.sortKey === "cost_total_5_ani" ? "Cost 15 ani" : state.sortKey) + ' ' + (state.sortDir === "desc" ? "↓" : "↑") + '</span>' +
-      (activeFilters || '<span class="pill dim">fără filtre active</span>') + '</div>';
+      (activeFilters || '<span class="pill dim">fără filtre active</span>') +
+      '<a class="to-filters" href="#rail">schimbă filtrele ↓</a></div>';
   }
 
   // ---- Frontul Pareto (spec/query.md §6, D-035) ----
@@ -737,17 +769,17 @@ footer.foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--l
       const rank = (isNedet(r) || isRef(r) || scoreOf(r, state.profile) == null) ? "·" : (i + 1);
       h += '<tr class="' + rowCls + '" data-id="' + esc(r.id) + '">' +
         '<td class="rank">' + rank + '</td>' +
-        '<td><span class="model-cell">' + esc(r.marca) + " " + esc(r.model) +
+        '<td class="cell-model"><span class="model-cell">' + esc(r.marca) + " " + esc(r.model) +
           '</span><span class="sub">' + esc(r.echipare_selectata || "") + " · " + esc(r.cutie || "") + " · " + esc(r.tractiune || "") + '</span></td>' +
-        '<td>' + esc(r.propulsie || "") + '</td>' +
-        '<td class="num">' + (r.putere_cp != null ? esc(r.putere_cp) : '<span class="dash">—</span>') + '</td>' +
-        '<td class="num">' + (r.cuplu_termic_nm != null ? esc(r.cuplu_termic_nm) : '<span class="dash">—</span>') + '</td>' +
-        '<td class="num">' + moneyCell(bani(r, "pret_lista")) + '</td>' +
-        '<td class="num">' + moneyCell(bani(r, "pret_net_fara_rabla")) + '</td>' +
-        '<td class="num">' + moneyCell(bani(r, "pret_net_estimat")) + '</td>' +
-        '<td class="num">' + moneyCell(tcoOf(r)) + '</td>' +
-        '<td class="num">' + scoreCell(r) + '</td>' +
-        '<td><button class="expand-btn" data-exp="' + esc(r.id) + '" title="detalii">＋</button></td>' +
+        '<td data-label="Propulsie">' + esc(r.propulsie || "") + '</td>' +
+        '<td class="num" data-label="CP">' + (r.putere_cp != null ? esc(r.putere_cp) : '<span class="dash">—</span>') + '</td>' +
+        '<td class="num" data-label="Cuplu Nm">' + (r.cuplu_termic_nm != null ? esc(r.cuplu_termic_nm) : '<span class="dash">—</span>') + '</td>' +
+        '<td class="num" data-label="Preț listă">' + moneyCell(bani(r, "pret_lista")) + '</td>' +
+        '<td class="num" data-label="Net fără Rabla">' + moneyCell(bani(r, "pret_net_fara_rabla")) + '</td>' +
+        '<td class="num" data-label="Net estimat">' + moneyCell(bani(r, "pret_net_estimat")) + '</td>' +
+        '<td class="num" data-label="' + esc(tcoColLabel) + '">' + moneyCell(tcoOf(r)) + '</td>' +
+        '<td class="num" data-label="' + esc("Scor · " + state.profile) + '">' + scoreCell(r) + '</td>' +
+        '<td class="cell-exp"><button class="expand-btn" data-exp="' + esc(r.id) + '" title="detalii">＋</button></td>' +
         '</tr>';
     });
     h += '</tbody></table></div>' + renderLegend() + '</div>';
