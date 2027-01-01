@@ -207,6 +207,7 @@ thead th .arr { font-size: 10px; }
 tbody td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tbody td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tbody tr:hover { background: var(--accent-soft); }
+tbody tr[data-id] { cursor: pointer; }
 tbody tr.ref { }
 tbody tr.ref .model-cell::after { content: "referință"; margin-left: 7px; font-size: 10px;
   font-family: var(--mono); color: var(--ref); border: 1px solid var(--ref); border-radius: 4px; padding: 0 4px; }
@@ -931,7 +932,15 @@ footer.foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--l
     const ra = document.getElementById("reset-all");
     if (ra) ra.addEventListener("click", () => { resetFilters(); render(); });
     document.querySelectorAll("button[data-exp]").forEach((btn) =>
-      btn.addEventListener("click", () => toggleDetail(btn)));
+      btn.addEventListener("click", (ev) => { ev.stopPropagation(); toggleDetail(btn); }));
+    // A click anywhere on a model's row or card opens its details; the price
+    // links to sources keep working as links.
+    document.querySelectorAll("tbody tr[data-id]").forEach((tr) =>
+      tr.addEventListener("click", (ev) => {
+        if (ev.target.closest("a, button, input, select, label")) return;
+        const btn = tr.querySelector("button[data-exp]");
+        if (btn) toggleDetail(btn);
+      }));
   }
   function toggleDetail(btn) {
     const id = btn.dataset.exp;
