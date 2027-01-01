@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generat_la": "2026-11-03",
+  "generat_la": "2027-01-01",
   "sursa_scan": "scan-2026-11-03.json",
   "scan_date": "2026-11-03",
   "avertisment": "DERIVAT — niciodata editat manual. Regenerabil cu `python3 build.py`.",
@@ -218,6 +218,94 @@
     "din_care_in_buget_incl_rabla": 12,
     "nota": "Randurile nedeterminate NU se claseaza (prag neconfirmat); raman in output cu scoruri null. Referintele (peste buget) se claseaza dar sunt ascunse implicit in dashboard."
   },
+  "piata": {
+    "id": "ro",
+    "name": "Romania",
+    "incentive_name": "Rabla"
+  },
+  "pareto": {
+    "front": [
+      "ford|puma|MY-neclar|1.0-ecoboost-mhev-125|2wd|manuala|titanium"
+    ],
+    "dominate": [
+      {
+        "id": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|2wd|manuala|passion",
+        "dominat_de": "ford|puma|MY-neclar|1.0-ecoboost-mhev-125|2wd|manuala|titanium"
+      },
+      {
+        "id": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|awd|manuala|passion",
+        "dominat_de": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|2wd|manuala|passion"
+      },
+      {
+        "id": "toyota|yaris-cross|XP210|1.5-hybrid-116|2wd|ecvt|business",
+        "dominat_de": "ford|puma|MY-neclar|1.0-ecoboost-mhev-125|2wd|manuala|titanium"
+      },
+      {
+        "id": "kia|stonic|MY26|1.0-tgdi-100|2wd|manuala|trend+pachet",
+        "dominat_de": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|2wd|manuala|passion"
+      },
+      {
+        "id": "honda|jazz-crosstar|MY-nedeterminat|1.5-ehev|2wd|ecvt|executive",
+        "dominat_de": "toyota|yaris-cross|XP210|1.5-hybrid-116|2wd|ecvt|business"
+      },
+      {
+        "id": "suzuki|s-cross|MY24|1.4-boosterjet-mhev|2wd|manuala|passion",
+        "dominat_de": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|2wd|manuala|passion"
+      },
+      {
+        "id": "peugeot|2008|facelift-2024|1.2-puretech-100|2wd|manuala|allure+pachet-iarna",
+        "dominat_de": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|2wd|manuala|passion"
+      },
+      {
+        "id": "opel|mokka|MY26|1.2-turbo-130|2wd|at8|gs+pachet-iarna",
+        "dominat_de": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|2wd|manuala|passion"
+      },
+      {
+        "id": "mg|zs|MY-nedeterminat|1.5-hybrid-plus|2wd|at|exclusive",
+        "dominat_de": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|2wd|manuala|passion"
+      },
+      {
+        "id": "renault|captur|MY26|mild-hybrid-140-edc|2wd|edc|techno+pachet",
+        "dominat_de": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|2wd|manuala|passion"
+      },
+      {
+        "id": "renault|symbioz|MY25|1.6-e-tech-hybrid-145|2wd|automata|evolution+pachet",
+        "dominat_de": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|2wd|manuala|passion"
+      },
+      {
+        "id": "honda|hr-v|MY25|1.5-ehev-131|2wd|ecvt|elegance",
+        "dominat_de": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|2wd|manuala|passion"
+      }
+    ],
+    "fara_date": [
+      "dacia|duster|III|1.2-tce-130-mhev|2wd|manuala|expression+clima",
+      "dacia|duster|III|1.2-tce-130-mhev|4x4|manuala|journey",
+      "skoda|kamiq|MY27|1.0-tsi-115|2wd|manuala|selection",
+      "fiat|600|MY25|1.2-hybrid-100|2wd|edct6|la-prima",
+      "citroen|c3-aircross|MY26|1.2-turbo-100|2wd|manuala|max+pachet-iarna",
+      "opel|frontera|MY26|1.2-turbo-hybrid-136|2wd|edct6|gs+comfort",
+      "hyundai|kona|SX2|1.0-tgdi-120|2wd|manuala|style",
+      "jeep|avenger|MY24|1.2-turbo|2wd|manuala|altitude+pachet",
+      "seat|arona|MY26|1.0-tsi|2wd|FR|referinta",
+      "seat|ateca|MY-nedeterminat|1.5-tsi|2wd|manuala|style+pachet",
+      "vw|t-cross|MY26|1.0-tsi-115|2wd|dsg|style",
+      "vw|taigo|MY26|1.0-tsi-115|2wd|dsg|style",
+      "nissan|juke|MY-nedeterminat|dig-t-114|2wd|dct|n-design",
+      "kia|xceed|MY25|1.5-tgdi-140|2wd|manuala|style",
+      "mazda|cx-30|MY25|2.0-e-skyactiv-g-122|2wd|manuala|prime-line"
+    ],
+    "obiective": [
+      {
+        "camp": "pret_net_estimat",
+        "sens": "min"
+      },
+      {
+        "camp": "cost_total_5_ani",
+        "sens": "min"
+      }
+    ],
+    "univers_n": 28
+  },
   "modele": [
     {
       "id": "suzuki|vitara|MY-nedeterminat|1.4-boosterjet-mhev|2wd|manuala|passion",
@@ -255,7 +343,8 @@
         "pret_lista": {
           "v": 22980,
           "c": "confirmed",
-          "s": null,
+          "s": "https://suzuki.auto-net.ro/wp-content/pdf/liste_preturi/lista_vitara.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2026-04-30",
           "pret_trim_baza_eur": 22980,
           "optiuni_incluse_eur": null,
@@ -530,7 +619,8 @@
         "pret_lista": {
           "v": 25225,
           "c": "confirmed",
-          "s": null,
+          "s": "https://suzuki.auto-net.ro/wp-content/pdf/liste_preturi/lista_vitara.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2026-04-30",
           "pret_trim_baza_eur": 25225,
           "optiuni_incluse_eur": null,
@@ -792,7 +882,8 @@
         "pret_lista": {
           "v": 26911.61,
           "c": "estimated",
-          "s": null,
+          "s": "https://www.toyota.ro/content/dam/toyota/ro/nmsc/brosuri-liste-pret/liste-de-pret/Preturi_Yaris_Cross_Hybrid.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2026-08-28",
           "pret_trim_baza_eur": 26911.61,
           "optiuni_incluse_eur": null,
@@ -1730,7 +1821,8 @@
         "pret_lista": {
           "v": 24010,
           "c": "confirmed",
-          "s": null,
+          "s": "https://kia.auto-net.ro/wp-content/pdf/liste_preturi/lista_stonic.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2026-10-01",
           "pret_trim_baza_eur": 24010,
           "optiuni_incluse_eur": null,
@@ -1756,7 +1848,7 @@
         "pret_net_promotional_observat": {
           "v": 22510,
           "c": "estimated",
-          "url": null,
+          "url": "https://kia.auto-net.ro/wp-content/pdf/liste_preturi/lista_stonic.pdf",
           "valabil_pana": null,
           "nota": "pret afisat de dealer; compozitie posibil diferita de net. NU e topit in netul derivat."
         },
@@ -2022,7 +2114,8 @@
         "pret_lista": {
           "v": 27250,
           "c": "estimated",
-          "s": null,
+          "s": "https://hondatrading.ro/wp-content/uploads/Honda-Jazz-Crosstar_Preturi_online-1.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2022-11-24",
           "pret_trim_baza_eur": 27250,
           "optiuni_incluse_eur": null,
@@ -2047,7 +2140,7 @@
         "pret_net_promotional_observat": {
           "v": 23950,
           "c": "estimated",
-          "url": null,
+          "url": "https://hondatrading.ro/wp-content/uploads/Honda-Jazz-Crosstar_Preturi_online-1.pdf",
           "valabil_pana": null,
           "nota": "pret afisat de dealer; compozitie posibil diferita de net. NU e topit in netul derivat."
         },
@@ -2304,7 +2397,8 @@
         "pret_lista": {
           "v": 25025,
           "c": "confirmed",
-          "s": null,
+          "s": "https://suzuki.auto-net.ro/wp-content/pdf/liste_preturi/lista_scross.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2026-04-30",
           "pret_trim_baza_eur": 25025,
           "optiuni_incluse_eur": null,
@@ -2566,7 +2660,8 @@
         "pret_lista": {
           "v": 20800,
           "c": "estimated",
-          "s": null,
+          "s": "https://www.ford.ro/content/dam/guxeu/ro/documents/price-list/cars/PL-new-puma.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2020-09-21",
           "pret_trim_baza_eur": 20800,
           "optiuni_incluse_eur": null,
@@ -3434,7 +3529,8 @@
         "pret_lista": {
           "v": 25900,
           "c": "confirmed",
-          "s": null,
+          "s": "https://www.peugeot.ro/content/dam/peugeot/romania/preturi/2008-Lista-preturi-Lista-de-pret-valabila-incepand-cu-luna-august-2026.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2026-08-04",
           "pret_trim_baza_eur": 25900,
           "optiuni_incluse_eur": null,
@@ -4098,7 +4194,8 @@
         "pret_lista": {
           "v": 25650,
           "c": "estimated",
-          "s": null,
+          "s": "https://apancars.ro/ro/attachment?id_attachment=95",
+          "observed_at": "2026-11-03",
           "data_document": "2024-11-18",
           "pret_trim_baza_eur": 25650,
           "optiuni_incluse_eur": null,
@@ -4360,7 +4457,8 @@
         "pret_lista": {
           "v": 28800,
           "c": "estimated",
-          "s": null,
+          "s": "https://mgsmtmotors.ro/wp-content/uploads/2025/02/Fisa-produs-ZS-HEV.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2025-02-20",
           "pret_trim_baza_eur": 28800,
           "optiuni_incluse_eur": null,
@@ -4385,7 +4483,7 @@
         "pret_net_promotional_observat": {
           "v": 27800,
           "c": "estimated",
-          "url": null,
+          "url": "https://mgsmtmotors.ro/wp-content/uploads/2025/02/Fisa-produs-ZS-HEV.pdf",
           "valabil_pana": null,
           "nota": "pret afisat de dealer; compozitie posibil diferita de net. NU e topit in netul derivat."
         },
@@ -4642,7 +4740,8 @@
         "pret_lista": {
           "v": 27350,
           "c": "confirmed",
-          "s": null,
+          "s": "https://www.serus-renault.ro/fise/renault/Renault%20Captur.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2026-09-10",
           "pret_trim_baza_eur": 27150,
           "optiuni_incluse_eur": 200,
@@ -4904,7 +5003,8 @@
         "pret_lista": {
           "v": 28550,
           "c": "confirmed",
-          "s": null,
+          "s": "https://www.serus-renault.ro/fise/renault/Renault%20Symbioz.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2025-11-03",
           "pret_trim_baza_eur": 28550,
           "optiuni_incluse_eur": null,
@@ -6581,7 +6681,8 @@
         "pret_lista": {
           "v": 32990,
           "c": "confirmed",
-          "s": null,
+          "s": "https://hondatrading.ro/wp-content/uploads/Honda-HR-V-Preturi-si-Specificatii.pdf",
+          "observed_at": "2026-11-03",
           "data_document": "2026-04-21",
           "pret_trim_baza_eur": 32990,
           "optiuni_incluse_eur": null,
@@ -6606,7 +6707,7 @@
         "pret_net_promotional_observat": {
           "v": 29990,
           "c": "estimated",
-          "url": null,
+          "url": "https://hondatrading.ro/wp-content/uploads/Honda-HR-V-Preturi-si-Specificatii.pdf",
           "valabil_pana": null,
           "nota": "pret afisat de dealer; compozitie posibil diferita de net. NU e topit in netul derivat."
         },

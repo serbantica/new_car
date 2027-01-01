@@ -32,7 +32,7 @@ sys.path.insert(0, ROOT)
 
 import build  # noqa: E402
 
-CRITERIA = yaml.safe_load(open(os.path.join(ROOT, "spec", "criteria.yaml"), encoding="utf-8"))
+CRITERIA = build.load_criteria()  # criteria.yaml + market profile (D-035)
 SOURCES = yaml.safe_load(open(os.path.join(ROOT, "spec", "sources.yaml"), encoding="utf-8"))
 SOURCES_SRC = open(os.path.join(ROOT, "spec", "sources.yaml"), encoding="utf-8").read()
 PROC = SOURCES["procedura_scan_lunar"]
